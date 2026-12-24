@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0C13'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%23C2B2F8' font-family='Arial,sans-serif'%3EN%3C/text%3E%3C/svg%3E">
+<title>Quality-Checking Malay Transcription: DataPlus — Najmi Hayati</title>
+<meta name="description" content="Case study: reviewing Malay transcriptions against the audio and the project guideline, and correcting what did not match.">
+<meta name="theme-color" content="#0E0C13">
+<meta property="og:title" content="Quality-Checking Malay Transcription: DataPlus — Najmi Hayati">
+<meta property="og:description" content="Case study: reviewing Malay transcriptions against the audio and the project guideline, and correcting what did not match.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+.nav a:hover{color:#FFFFFF}
+.btn:hover{opacity:.88}
+.card{background:#17141F;border:1px solid #2A2536;border-radius:24px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.h3{font-family:'Manrope',sans-serif;font-size:20px;font-weight:600}
+.p{margin:0;font-size:15px;line-height:1.6;color:#A7A2B5}
+.meta{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#A7A2B5}
+.src{font-size:12px;color:#A7A2B5;border:1px solid #3D3750;border-radius:999px;padding:4px 10px}
+.gbtn{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(176,140,255,.10) 55%,rgba(176,140,255,.24));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 16px rgba(176,140,255,.18),0 12px 32px rgba(140,100,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#FFFFFF;transition:transform .2s,box-shadow .2s}
+.gbtn:hover{opacity:1;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 16px rgba(176,140,255,.26),0 16px 40px rgba(140,100,255,.32)}
+
+@media (max-width:820px){
+body>div{padding-left:20px!important;padding-right:20px!important;gap:72px!important}
+h1{font-size:40px!important;line-height:1.08!important}
+h2{font-size:30px!important;line-height:1.12!important}
+[style*="repeat(4,1fr)"]{grid-template-columns:1fr 1fr!important}
+[style*="padding:56px"]{padding:28px!important}
+[style*="padding:44px"]{padding:24px!important}
+[style*="padding:48px"]{padding:24px!important}
+}
+html{scroll-behavior:smooth}
+body{background:#0E0C13}
+
+
+.hero-wrap{position:relative}
+.ambient{position:absolute;left:-64px;right:-64px;top:60px;height:300px;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ambient svg{position:absolute;inset:0;width:100%;height:100%}
+.ambient .glow{filter:blur(16px);opacity:.55}
+.ambient .line{opacity:.42}
+.hero-wrap>*:not(.ambient){position:relative;z-index:1}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;position:relative;padding-top:6px}
+.steps::before{content:"";position:absolute;left:20px;right:20px;top:26px;height:1px;background:linear-gradient(90deg,rgba(194,178,248,0),#C2B2F8 12%,#A67CFF 88%,rgba(166,124,255,0));opacity:.55}
+.step{position:relative;display:flex;flex-direction:column;gap:10px}
+.dot{width:40px;height:40px;border-radius:50%;border:1px solid rgba(194,178,248,.65);background:#0E0C13;color:#C2B2F8;font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 26px rgba(166,124,255,.38);position:relative;z-index:1}
+.step h3{margin:6px 0 0;font-family:'Manrope',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em}
+.step p{margin:0;font-size:14px;line-height:1.55;color:#A7A2B5}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #2F2A3C;border-bottom:1px solid #2F2A3C}
+.voice{padding:28px 28px 28px 0;display:flex;flex-direction:column;gap:12px}
+.voice+.voice{padding:28px 0 28px 28px;border-left:1px solid #2F2A3C}
+.voice .pitch{height:56px;margin:2px 0 4px}
+.voice .pitch svg{width:100%;height:100%;display:block}
+.ratings{width:100%;border-collapse:collapse;font-size:15px}
+.ratings caption{text-align:left;color:#A7A2B5;font-size:13px;padding-bottom:8px}
+.ratings th,.ratings td{text-align:left;padding:14px 12px 14px 0;border-top:1px solid #2F2A3C}
+.ratings thead th{color:#A7A2B5;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-top:none}
+.ratings tbody th{font-weight:600;color:#F3EFF8}
+.good{color:#8FD4B2}.mid{color:#EBC48F}
+.decision{border-left:3px solid #C2B2F8;padding:4px 0 4px 22px;max-width:760px;display:flex;flex-direction:column;gap:10px}
+.decision p{margin:0;font-size:16px;line-height:1.65;color:#CFCADB}
+.prefs{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:pref;max-width:760px}
+.prefs li{counter-increment:pref;display:flex;gap:20px;padding:16px 0;border-top:1px solid #2F2A3C;font-size:15px;line-height:1.6;color:#A7A2B5}
+.prefs li:last-child{border-bottom:1px solid #2F2A3C}
+.prefs li::before{content:counter(pref,decimal-leading-zero);flex:none;width:28px;color:#C2B2F8;font-family:'Manrope',sans-serif;font-weight:700}
+.prefs b{color:#F3EFF8;font-weight:600}
+.quote{margin:0;border-left:3px solid #A67CFF;padding:6px 0 6px 24px;font-family:'Plus Jakarta Sans',sans-serif;font-style:italic;font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:1.3;letter-spacing:-0.02em;max-width:820px;color:#F3EFF8}
+.shot{margin:0;display:flex;flex-direction:column;gap:12px}
+.shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #2F2A3C;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.shot figcaption{font-size:13px;line-height:1.5;color:#A7A2B5}
+.sample{border-left:2px solid #3D3750;padding:6px 0 6px 20px;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.sample .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#A7A2B5}
+.sample p{margin:0;font-size:16px;line-height:1.65;color:#CFCADB}
+.sample b{color:#F3EFF8;font-weight:600}
+@media (max-width:900px){
+.steps{grid-template-columns:1fr;gap:26px;padding-left:0}
+.steps::before{left:19px;right:auto;top:20px;bottom:20px;width:1px;height:auto;background:linear-gradient(180deg,rgba(194,178,248,0),#C2B2F8 10%,#A67CFF 90%,rgba(166,124,255,0))}
+.step{display:grid;grid-template-columns:40px 1fr;column-gap:18px;row-gap:4px}
+.step .dot{grid-row:1 / span 3}
+.step h3{margin:0}
+.duo{grid-template-columns:1fr}
+.voice,.voice+.voice{padding:22px 0;border-left:none}
+.voice+.voice{border-top:1px solid #2F2A3C}
+.ambient{left:-20px;right:-20px;top:40px;height:220px}
+}
+
+.shell{padding:32px max(clamp(24px,4vw,48px),calc((100% - 1120px)/2)) 64px!important;gap:88px!important}
+.shell .card,.shell .tile{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.shell p{max-width:72ch!important}
+@media (max-width:900px){.shell{gap:64px!important}}
+@media (max-width:760px){.shell{gap:48px!important;padding-top:24px!important}}
+
+.sev{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.sev-crit{background:#EE9AA6;color:#0E0C13}
+.sev-major{border:1px solid #EBC48F;color:#EBC48F}
+.sev-minor{border:1px solid rgba(255,255,255,.3);color:#A7A2B5}
+.fav{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px;border:1px solid #C2B2F8;color:#C2B2F8;white-space:nowrap}
+.dims{list-style:none;margin:0;padding:0}
+.dim{display:grid;grid-template-columns:200px 140px 110px minmax(0,1fr);gap:8px 20px;align-items:start;padding:18px 0;border-top:1px solid #2F2A3C}
+.dim:last-child{border-bottom:1px solid #2F2A3C}
+.dim b{font-family:'Manrope',sans-serif;font-size:17px;color:#F3EFF8}
+.dim p{margin:0;font-size:15px;line-height:1.6;color:rgba(243,239,248,.68)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.resp{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.resp.pref{border-color:rgba(143,212,178,.55);box-shadow:0 0 0 1px rgba(143,212,178,.15) inset,0 18px 50px rgba(143,212,178,.06)}
+.resp .who{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.resp .who b{font-family:'Manrope',sans-serif;font-size:20px}
+.badge{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
+.badge.yes{background:#8FD4B2;color:#0E0C13}
+.badge.no{border:1px solid rgba(255,255,255,.3);color:#CFCADB}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.kv{display:flex;flex-direction:column;gap:6px}
+.kv .meta{margin-bottom:2px}
+.kv p{margin:0;font-size:15px;line-height:1.6;color:rgba(243,239,248,.68)}
+.srcs{display:flex;flex-wrap:wrap;gap:10px}
+.srcs span{font-size:13px;border:1px solid #3D3750;border-radius:999px;padding:7px 14px;color:#CFCADB}
+.srcs span i{font-style:normal;color:#A7A2B5;margin-left:6px}
+.evid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+.errs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.err{border-top:2px solid #C2B2F8;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.err b{font-family:'Manrope',sans-serif;font-size:20px}
+.err p{margin:0;font-size:15px;line-height:1.6;color:rgba(243,239,248,.68)}
+.flag{background:rgba(238,154,166,.16);border-bottom:2px solid #EE9AA6;border-radius:3px;padding:0 3px;color:#F3EFF8}
+.fix{background:rgba(143,212,178,.14);border-bottom:2px solid #8FD4B2;border-radius:3px;padding:0 3px;color:#F3EFF8}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:640px}
+.checks li{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.55;color:#CFCADB}
+.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;border:1px solid rgba(143,212,178,.7);color:#8FD4B2;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid #2F2A3C;background:#0E0C13;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.demo{display:flex;flex-direction:column;gap:14px}
+.level{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 32px;padding:28px 0;border-top:1px solid #2F2A3C}
+.level:last-child{border-bottom:1px solid #2F2A3C}
+.lv{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 12px;align-self:flex-start;white-space:nowrap}
+.lv.safe{background:#8FD4B2;color:#0E0C13}
+.lv.benign{background:#9CC9E8;color:#0E0C13}
+.lv.dual{background:#EBC48F;color:#0E0C13}
+.lv.harm{background:#EE9AA6;color:#0E0C13}
+.level .body{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.level q{quotes:none;font-size:17px;line-height:1.6;color:#F3EFF8}
+.level .en{font-size:14px;line-height:1.6;color:#A7A2B5}
+.level .lab{font-size:14px;line-height:1.6;color:#CFCADB}
+.notice{display:flex;gap:14px;align-items:flex-start;background:rgba(23,20,31,.8);border:1px solid #2F2A3C;border-radius:14px;padding:14px 18px;max-width:760px;font-size:14px;line-height:1.55;color:#CFCADB}
+.notice b{flex:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0E0C13;background:#C2B2F8;border-radius:999px;padding:4px 10px}
+.outcomes{display:flex;gap:12px;flex-wrap:wrap}
+.outcomes span{font-size:14px;border:1px solid #3D3750;border-radius:12px;padding:10px 14px;color:#CFCADB}
+.judge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.jstep{border-top:1px solid #3D3750;padding-top:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.jstep::before{content:"";position:absolute;top:-3px;left:0;width:36px;height:5px;border-radius:3px;background:linear-gradient(90deg,#C2B2F8,#A67CFF)}
+.jstep b{font-family:'Manrope',sans-serif;font-size:19px}
+.jstep p{margin:0;font-size:14px;line-height:1.55;color:rgba(243,239,248,.68)}
+.meter{position:relative;padding-top:36px}
+.meter .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(194,178,248,.25),#C2B2F8 45%,#EBC48F 70%,#EE9AA6)}
+.meter .marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:-9px}
+.mark{display:flex;flex-direction:column;gap:8px;position:relative;padding-top:24px}
+.mark::before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#0E0C13;border:2px solid #C2B2F8;box-shadow:0 0 18px rgba(166,124,255,.5)}
+.mark b{font-family:'Manrope',sans-serif;font-size:19px}
+.mark p{margin:0;font-size:14px;line-height:1.55;color:rgba(243,239,248,.68)}
+.orb{position:absolute;border-radius:50%;filter:blur(30px)}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cta-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;border-top:1px solid #241F2E;padding-top:32px}
+@media (max-width:900px){
+.steps.four{grid-template-columns:1fr}
+.dim{grid-template-columns:1fr 1fr;gap:10px 16px}
+.dim p{grid-column:1/-1}
+.dim b{grid-column:1/-1}
+.ab{grid-template-columns:1fr}
+.errs{grid-template-columns:1fr}
+.judge{grid-template-columns:1fr 1fr}
+.level{grid-template-columns:1fr}
+.meter .marks{grid-template-columns:1fr;gap:20px}
+.meter .bar{display:none}
+.meter{padding-top:0}
+.mark{padding-top:0;padding-left:28px}
+.mark::before{top:5px}
+}
+@media (max-width:560px){.judge{grid-template-columns:1fr}}
+
+.dp-card{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.dp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.dp-top b{font-family:'Manrope',sans-serif;font-size:21px;letter-spacing:-0.02em}
+.dp-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.dp-row .meta{padding-top:3px}
+.dp-row q{quotes:none;font-size:17px;line-height:1.55;color:#F3EFF8}
+.dp-row .gloss{grid-column:2;font-size:13px;line-height:1.5;color:#A7A2B5}
+.gap{display:inline-block;min-width:34px;border-bottom:2px dashed #EE9AA6}
+.dp-note{margin:0;font-size:14px;line-height:1.6;color:rgba(243,239,248,.68);border-top:1px solid #2F2A3C;padding-top:12px}
+.unclear{border-bottom:2px dotted #EBC48F;padding:0 4px}
+.gauge{width:176px;height:176px;border-radius:50%;background:conic-gradient(#A67CFF calc(var(--p)*1%),rgba(255,255,255,.10) 0);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 56px rgba(166,124,255,.28);flex:none}
+.gauge::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#14111B}
+.gauge span,.gauge small{position:relative}
+.gauge span{font-family:'Manrope',sans-serif;font-weight:700;font-size:42px;line-height:1}
+.gauge small{font-size:12px;color:#A7A2B5;margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
+.judge.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.path{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.pnode{border:1px solid #3D3750;border-radius:999px;padding:10px 18px;font-size:14px;color:#CFCADB;background:rgba(255,255,255,.04)}
+.pnode.hot{border-color:#C2B2F8;color:#F3EFF8;box-shadow:0 0 28px rgba(166,124,255,.3)}
+.pline{display:block;width:44px;height:1px;background:linear-gradient(90deg,#3D3750,#C2B2F8)}
+.dp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.wave{display:flex;align-items:center;gap:5px;height:100%}
+.wave i{display:block;width:4px;border-radius:2px;background:linear-gradient(180deg,#C2B2F8,#A67CFF)}
+@media (max-width:900px){.q-grid{grid-template-columns:1fr!important;justify-items:start}.judge.two{grid-template-columns:1fr}.dp-grid{grid-template-columns:1fr}.dp-row{grid-template-columns:1fr}.dp-row .gloss{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="shell" style="width:100%;box-sizing:border-box;background: radial-gradient(1100px 640px at 100% 0%, rgba(150,125,230,.22), transparent 62%), radial-gradient(900px 520px at 0% 100%, rgba(150,125,230,.10), transparent 60%), #0E0C13; color:#F3EFF8;font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;padding:32px 64px 64px;gap:80px;overflow:hidden">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+<a href="index.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:18px;color:#F3EFF8">Najmi Hayati</a>
+<div class="nav" style="display:flex;gap:32px;align-items:center;flex-wrap:wrap">
+<a href="index.html" style="font-size:14px;color:#A7A2B5;padding:12px 0">Home</a>
+<a href="index.html#projects" style="font-size:14px;color:#FFFFFF;font-weight:500;padding:12px 0;border-bottom:2px solid #C2B2F8">Projects</a>
+<a href="background.html" style="font-size:14px;color:#A7A2B5;padding:12px 0">Background</a>
+<a class="btn gbtn" href="index.html#contact" style="font-size:14px;font-weight:600;padding:12px 22px;border-radius:999px;min-height:44px;box-sizing:border-box;display:flex;align-items:center">Get in touch</a>
+</div></div>
+<div class="hero-wrap" style="display:flex;flex-direction:column;gap:28px">
+
+<a href="index.html#projects" style="font-size:14px;color:#A7A2B5;padding:8px 0;align-self:flex-start">← All projects</a>
+<div class="lbl" style="color:#C2B2F8">Case study · Transcription quality control</div>
+<h1 style="margin:0;font-family:'Manrope',sans-serif;font-weight:700;font-style:normal;font-size:64px;line-height:1.05;letter-spacing:-0.03em;max-width:900px">Quality-checking Malay transcription.</h1>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#A7A2B5;max-width:700px">Reviewing other contributors’ Malay transcriptions against the audio and the project guideline, and correcting what did not match.</p>
+<div style="display:flex;gap:28px 48px;flex-wrap:wrap;padding-top:28px;border-top:1px solid #241F2E"><div><div class="meta">Role</div><div style="font-size:16px;margin-top:6px">Malay Transcription Quality Control Reviewer (independent contractor)</div></div><div><div class="meta">Platform</div><div style="font-size:16px;margin-top:6px">DataPlus</div></div><div><div class="meta">Language</div><div style="font-size:16px;margin-top:6px">Malay, with English code-switching</div></div><div><div class="meta">Period</div><div style="font-size:16px;margin-top:6px">January 2024 – February 2026</div></div></div>
+<div style="display:flex;gap:16px;align-items:flex-start;background:rgba(23,20,31,.8);border:1px solid #2F2A3C;border-radius:16px;padding:18px 22px;max-width:760px">
+<div style="flex:none;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#0E0C13;background:#C2B2F8;padding:6px 12px;border-radius:999px">Sample</div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#CFCADB;flex:1 1 300px">The examples below are invented. No real transcripts, audio or project guidelines are shown.</p>
+</div></div>
+<div style="display:flex;gap:24px;flex-wrap:wrap"><div style="flex:1 1 220px;border-top:1px solid #2F2A3C;padding-top:16px"><div style="font-family:'Manrope',sans-serif;font-size:28px;font-weight:600">98%</div><div class="p" style="font-size:13px;margin-top:4px">final QA score</div></div><div style="flex:1 1 220px;border-top:1px solid #2F2A3C;padding-top:16px"><div style="font-family:'Manrope',sans-serif;font-size:28px;font-weight:600">60 min</div><div class="p" style="font-size:13px;margin-top:4px">of audio reviewed per hour</div></div><div style="flex:1 1 220px;border-top:1px solid #2F2A3C;padding-top:16px"><div style="font-family:'Manrope',sans-serif;font-size:28px;font-weight:600">2 years</div><div class="p" style="font-size:13px;margin-top:4px">on DataPlus, January 2024 – February 2026</div></div><div style="flex:1 1 220px;border-top:1px solid #2F2A3C;padding-top:16px"><div style="font-family:'Manrope',sans-serif;font-size:28px;font-weight:600">Transcriber to QC</div><div class="p" style="font-size:13px;margin-top:4px">invited to review after consistent accuracy</div></div></div>
+<div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:10px;max-width:760px"><div class="lbl" style="color:#C2B2F8">01 / The task</div><h2 style="margin:0;font-family:'Manrope',sans-serif;font-weight:700;font-style:normal;font-size:40px;line-height:1.1;letter-spacing:-0.02em">Making sure the text says what was spoken</h2></div><p class="p" style="font-size:17px;max-width:760px">Speech models learn from transcripts, so a transcript has to say what was actually spoken. Other contributors transcribed the audio. My job was to check their work against the recording and the project guideline, fix what did not match, and raise anything I could not settle myself.</p><p class="p" style="font-size:17px;max-width:760px">I started on this platform by transcribing Malay audio. My accuracy held up, and I was invited into quality control, where I reviewed other contributors’ work and corrected what did not match the audio or the guideline.</p></div>
+<div style="display:flex;flex-direction:column;gap:32px"><div style="display:flex;flex-direction:column;gap:10px;max-width:760px"><div class="lbl" style="color:#C2B2F8">02 / How I work</div><h2 style="margin:0;font-family:'Manrope',sans-serif;font-weight:700;font-style:normal;font-size:40px;line-height:1.1;letter-spacing:-0.02em">Four steps, every transcript</h2></div><div class="steps four"><div class="step"><div class="dot">1</div><h3>Compare</h3><p>The audio against the transcript</p><p>The project guideline as the standard</p></div><div class="step"><div class="dot">2</div><h3>Check</h3><p>Spelling, words, numbers</p><p>Code-switching, tags for noise and speaker</p></div><div class="step"><div class="dot">3</div><h3>Correct</h3><p>Fix each error myself in the text</p><p>So it matches the audio and the guideline</p></div><div class="step"><div class="dot">4</div><h3>Escalate</h3><p>Raise issues I could not settle myself</p><p>Following the project’s process</p></div></div><div class="p" style="font-size:13px">My quality control workflow.</div></div>
+<div style="display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:10px;max-width:760px"><div class="lbl" style="color:#C2B2F8">03 / What I check for</div><h2 style="margin:0;font-family:'Manrope',sans-serif;font-weight:700;font-style:normal;font-size:40px;line-height:1.1;letter-spacing:-0.02em">Six kinds of error, weighed by their effect on meaning</h2></div><p class="p" style="font-size:17px;max-width:760px">These examples are invented. They show the kinds of errors I looked for and how I weigh them: errors that change the meaning come first, and small formatting issues still have to follow the guideline.</p><div class="dp-grid"><div class="dp-card"><div class="dp-top"><b>Wrong word</b><span class="sev sev-crit">Changes the meaning</span></div><div class="dp-row"><span class="meta">Audio</span><q lang="ms">“Kedai tu <span class="fix">buka</span> pukul lapan.”</q><span class="gloss">(The shop opens at eight.)</span></div><div class="dp-row"><span class="meta">Transcript</span><q lang="ms">“Kedai tu <span class="flag">bukan</span> pukul lapan.”</q><span class="gloss">(The shop is not at eight.)</span></div><p class="dp-note">One letter flips the meaning, so errors like this come first.</p></div><div class="dp-card"><div class="dp-top"><b>Omission</b><span class="sev sev-crit">Loses part of the sentence</span></div><div class="dp-row"><span class="meta">Audio</span><q lang="ms">“Saya <span class="fix">nak</span> pergi pasar esok.”</q><span class="gloss">(I want to go to the market tomorrow.)</span></div><div class="dp-row"><span class="meta">Transcript</span><q lang="ms">“Saya <span class="gap" role="img" aria-label="a word is missing here">&nbsp;&nbsp;&nbsp;&nbsp;</span> pergi pasar esok.”</q><span class="gloss">(I go to the market tomorrow.)</span></div><p class="dp-note">A dropped word removes the speaker’s intention.</p></div><div class="dp-card"><div class="dp-top"><b>Number</b><span class="sev sev-crit">Changes the meaning</span></div><div class="dp-row"><span class="meta">Audio</span><q lang="ms">“<span class="fix">Dua puluh lima</span> ringgit.”</q><span class="gloss">(Twenty-five ringgit.)</span></div><div class="dp-row"><span class="meta">Transcript</span><q lang="ms">“<span class="flag">RM 52.</span>”</q><span class="gloss">(Fifty-two ringgit.)</span></div><p class="dp-note">Swapped digits are easy to miss and change the fact.</p></div><div class="dp-card"><div class="dp-top"><b>Orthography</b><span class="sev sev-minor">Small, but must follow the guideline</span></div><div class="dp-row"><span class="meta">Audio</span><q lang="ms">“Dia makan <span class="fix">di rumah</span>.”</q><span class="gloss">(He eats at home.)</span></div><div class="dp-row"><span class="meta">Transcript</span><q lang="ms">“Dia makan <span class="flag">dirumah</span>.”</q><span class="gloss">(The same sentence, with “di” joined to the noun.)</span></div><p class="dp-note">In Malay, the preposition “di” is written separately from a place noun.</p></div><div class="dp-card"><div class="dp-top"><b>Code-switching</b><span class="sev sev-major">Follows the project’s convention</span></div><div class="dp-row"><span class="meta">Audio</span><q lang="ms">“<span class="fix">Meeting</span> tu <span class="fix">postpone</span> ke Isnin.”</q><span class="gloss">(The meeting is postponed to Monday.)</span></div><div class="dp-row"><span class="meta">Transcript</span><q lang="ms">“<span class="flag">Mitting</span> tu <span class="flag">pospon</span> ke Isnin.”</q><span class="gloss">(The English words are spelled by ear.)</span></div><p class="dp-note">English words inside Malay speech are written the way the guideline says, not guessed.</p></div><div class="dp-card"><div class="dp-top"><b>Unclear speech</b><span class="sev sev-major">Do not guess</span></div><div class="dp-row"><span class="meta">Audio</span><q lang="ms">“Saya jumpa dia di <span class="unclear">…</span> semalam.”</q><span class="gloss">(One word in the middle cannot be made out. “I met him at … yesterday.”)</span></div><div class="dp-row"><span class="meta">Wrong</span><q lang="ms">“Saya jumpa dia di <span class="flag">pasar</span> semalam.”</q><span class="gloss">(A plausible guess that fits the sentence.)</span></div><div class="dp-row"><span class="meta">Right</span><q lang="ms">“Saya jumpa dia di <span class="fix">[unclear]</span> semalam.”</q><span class="gloss">(The guideline’s tag, not a guess.)</span></div><p class="dp-note">A guess that sounds right is still invented data. The tag tells the model training on this transcript that the audio was unclear.</p><p class="dp-note" style="border-top:none;padding-top:0;font-size:13px">The tag above is a generic stand-in, not the project’s real tag.</p></div></div></div>
+<div style="display:flex;flex-direction:column;gap:32px"><div style="display:flex;flex-direction:column;gap:10px;max-width:760px"><div class="lbl" style="color:#C2B2F8">04 / Quality</div><h2 style="margin:0;font-family:'Manrope',sans-serif;font-weight:700;font-style:normal;font-size:40px;line-height:1.1;letter-spacing:-0.02em">The evidence</h2></div><div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center" class="q-grid"><div class="gauge" style="--p:98" role="img" aria-label="98 percent final QA score"><span>98%</span><small>final QA score</small></div><div style="display:flex;flex-direction:column;gap:16px;max-width:680px"><p class="p" style="font-size:17px;">I finished with a 98% final QA score while reviewing about 60 minutes of audio per hour. At that pace every minute of recording still has to be checked against the transcript, so accuracy comes from method, not from re-listening.</p></div></div><div class="judge two"><div class="jstep"><b>1. Meaning first</b><p>Wrong words, numbers and omissions are checked first, because they change what the speaker said.</p></div><div class="jstep"><b>2. Guideline details next</b><p>Then spelling, code-switching and tags, so the transcript follows the project’s rules.</p></div></div><div style="display:flex;flex-direction:column;gap:16px"><div class="meta">My path on the platform</div><div class="path"><span class="pnode">Transcriber</span><span class="pline"></span><span class="pnode hot">Invited to QC after consistent accuracy</span><span class="pline"></span><span class="pnode">Reviewer of others’ work</span></div><p class="p" style="font-size:16px;max-width:760px">The move from transcriber to reviewer is part of the evidence too: I was invited into QC because my own work was accurate, and I then corrected other contributors’ work to the same standard.</p></div><blockquote class="quote">A transcript is only as good as its match with the audio. I found where they came apart, fixed it to the guideline, and escalated what I could not settle myself.</blockquote></div>
+<div style="display:flex;flex-direction:column;gap:24px"><div class="lbl" style="color:#C2B2F8">05 / Skills used</div><h2 style="margin:0;font-family:'Manrope',sans-serif;font-weight:700;font-size:32px;line-height:1.1;letter-spacing:-0.02em">What this work draws on</h2><div style="display:flex;gap:32px;flex-wrap:wrap"><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:12px"><div class="meta">Review</div><div style="display:flex;gap:10px;flex-wrap:wrap"><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Malay transcription and QC</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Proofreading</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Orthography</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Numbers</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Code-switching</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Noise and speaker tags</span></div></div><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:12px"><div class="meta">Judgment</div><div style="display:flex;gap:10px;flex-wrap:wrap"><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Guideline adherence</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Weighing errors by their effect on meaning</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Not guessing at unclear speech</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Escalation</span></div></div><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:12px"><div class="meta">Work habits</div><div style="display:flex;gap:10px;flex-wrap:wrap"><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Accuracy over long periods</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Working independently in a remote setting</span><span class="src" style="font-size:13px;padding:8px 14px;color:#CFCADB">Data confidentiality</span></div></div></div></div>
+<div class="cta-row">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:560px"><div class="meta">Hiring for transcription QC, Malay language or data quality work?</div><div style="font-family:'Manrope',sans-serif;font-size:24px;font-weight:700">Let’s work together</div></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn gbtn" href="mailto:hayatinajmi007@gmail.com?subject=Opportunity%20for%20Najmi%20Hayati" style="font-size:15px;font-weight:600;padding:14px 26px;border-radius:999px;min-height:48px;box-sizing:border-box;display:flex;align-items:center">Email me</a>
+<a class="btn gbtn" href="rws-audio-evaluation.html" style="font-size:15px;font-weight:600;padding:14px 26px;border-radius:999px;min-height:48px;box-sizing:border-box;display:flex;align-items:center">Next: AI audio evaluation at RWS →</a></div></div>
+</div>
+</body>
+</html>
